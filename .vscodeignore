@@ -1,0 +1,7 @@
+.vscode/**
+.loki/**
+.gitignore
+release/**
+media/lock-*.png
+**/*.vsix
+node_modules/**

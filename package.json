@@ -1,0 +1,82 @@
+{
+  "name": "loki",
+  "displayName": "Loki",
+  "description": "Blur-lock your code and file tree behind macOS Touch ID. Auto-locks when the window is minimized or moved to another Space.",
+  "version": "0.2.0",
+  "publisher": "YohannesTz",
+  "author": {
+    "name": "Yohannes Tezera"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YohannesTz/loki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YohannesTz/loki/issues"
+  },
+  "homepage": "https://github.com/YohannesTz/loki#readme",
+  "galleryBanner": {
+    "color": "#161b22",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "lock",
+    "privacy",
+    "touch id",
+    "blur",
+    "security"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "loki.lock",
+        "title": "Lock",
+        "category": "Loki",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "loki.unlock",
+        "title": "Unlock",
+        "category": "Loki",
+        "icon": "$(unlock)"
+      },
+      {
+        "command": "loki.initConfig",
+        "title": "Enable for This Workspace",
+        "category": "Loki"
+      },
+      {
+        "command": "loki.openConfig",
+        "title": "Open Config",
+        "category": "Loki"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "loki.lock",
+        "key": "cmd+alt+shift+l",
+        "mac": "cmd+alt+shift+l"
+      }
+    ]
+  },
+  "scripts": {
+    "build:native": "swiftc -O -target arm64-apple-macos11 native/loki-auth.swift -o bin/loki-auth-arm64 && swiftc -O -target x86_64-apple-macos11 native/loki-auth.swift -o bin/loki-auth-x86_64 && lipo -create bin/loki-auth-arm64 bin/loki-auth-x86_64 -output bin/loki-auth && rm bin/loki-auth-arm64 bin/loki-auth-x86_64",
+    "vscode:prepublish": "npm run build:native",
+    "package": "mkdir -p release && npx --yes @vscode/vsce package --allow-star-activation --out release/"
+  }
+}
